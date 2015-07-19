@@ -2,15 +2,18 @@
 
 ### Prepare a release draft
 
+- Merge everything needed to `master`.
+- [Draft a new empty GitHub release](https://github.com/vk-x/vk-x/releases/new) with the version name in the title.
+- Create a draft of the changelog using [git-changelog](https://github.com/rafinskipg/git-changelog), add it as a description for the GitHub release draft.
 - Increment version in `package.json`. Use [semver](http://semver.org/).
 - Reset local repo, build the extensions.
 - Check that the extensions work in all browsers without any obvious errors.
-- Merge everything needed to `master`.
-- Create a commit with the new version on `master` with message: `chore(release): v<version>`.
-- Create a tag on the latest commit on `master` named `v<version>`.
-- [Draft a new GitHub release](https://github.com/vk-x/vk-x/releases/new) with the version name in the title.
-- Create a draft of the changelog using [git-changelog](https://github.com/rafinskipg/git-changelog), add it as a description for the GitHub release.
-- Attach the built extensions as binaries to the GitHub release.
+- Edit the GitHub release description: check grammar, remove changelog misc details.
+- Write a short changelog, replace the previous changelog in `source/i18n/*/changelog.jade` with it.
+- Create a commit with the new version and changelog on `master` with message: `chore(release): v<version>`.
+- Create a tag on that commit named `v<version>`.
+- Reset local repo, build the extensions.
+- Attach the built extensions as binaries to the GitHub release draft.
 
 ### Change update URLs
 
@@ -35,5 +38,5 @@ Firefox and Opera extensions are distributed via GitHub.
 
 ### Complete the release
 
-- Edit the GitHub release description: check grammar, remove misc details.
 - Check that the extensions were automatically updated in all 4 browsers.
+- Publish the GitHub release.
